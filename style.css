@@ -1,18 +1,43 @@
 
 /* =========================
-   PALETA DE COLORES
+   1. VARIABLES GENERALES
 ========================= */
 
 :root {
+    /* Paleta de colores */
     --marfil: #F5F0E7;
     --arena: #E4D5C1;
     --celeste: #9DB5B8;
+    --celeste-profundo: #718E94;
+    --niebla: #E5EBE9;
     --caramelo: #B99C7D;
     --marron: #80634F;
     --chocolate: #49372D;
+
+    /* Colores complementarios */
+    --borde: #C9B8A3;
+    --borde-claro: #D4BEA4;
+    --borde-celeste: #8FA5A7;
+    --celeste-oscuro: #526F75;
+    --celeste-hover: #59777D;
+
+    /* Tipografías */
+    --fuente-cursiva: 'Allura', cursive;
+    --fuente-serif: 'Cormorant Garamond', serif;
+    --fuente-texto: 'Lato', sans-serif;
+
+    /* Transiciones */
+    --transicion: .3s ease;
 }
 
-* {
+
+/* =========================
+   2. ESTILOS GENERALES
+========================= */
+
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -21,7 +46,33 @@
 body {
     background: var(--marfil);
     color: var(--chocolate);
-    font-family: 'Lato', sans-serif;
+    font-family: var(--fuente-texto);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--celeste-profundo);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    cursor: default;
 }
 
 [hidden] {
@@ -30,23 +81,86 @@ body {
 
 
 /* =========================
-   PANTALLA DE BIENVENIDA
+   3. ESTILOS COMPARTIDOS
+========================= */
+
+.portada,
+.mensaje-especial,
+.encuentro,
+.confirmacion,
+.despedida {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+}
+
+.portada,
+.mensaje-especial,
+.despedida {
+    justify-content: center;
+}
+
+.cruz {
+    font-size: 28px;
+    color: var(--caramelo);
+}
+
+.subtitulo,
+.mensaje-especial h2,
+.titulo-encuentro,
+.confirmacion h2,
+.titulo-despedida,
+.firma-benjamin {
+    font-family: var(--fuente-cursiva);
+    font-weight: 400;
+    color: var(--celeste-profundo);
+}
+
+.osito,
+.osito-angel,
+.osito-confirmacion,
+.osito-despedida,
+.ilustracion-evento,
+.sobre-ilustrado {
+    display: block;
+    height: auto;
+    object-fit: contain;
+}
+
+.estrellas,
+.destello,
+.estrella-mensaje,
+.encuentro-estrella,
+.estrella-confirmacion,
+.estrella-despedida {
+    position: absolute;
+    pointer-events: none;
+    animation: brillo 5s ease-in-out infinite;
+}
+
+
+/* =========================
+   4. PANTALLA DE BIENVENIDA
 ========================= */
 
 #bienvenida {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: var(--marfil);
 
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
 
-    text-align: center;
     padding: 30px;
     overflow: hidden;
+
+    background: var(--marfil);
+    text-align: center;
 
     transition:
         opacity 1.4s ease,
@@ -54,88 +168,16 @@ body {
 }
 
 #bienvenida h1 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--fuente-serif);
     font-size: clamp(27px, 5vw, 36px);
     font-weight: 500;
     max-width: 380px;
 }
 
-
-/* =========================
-   SOBRE
-========================= */
-
-.sobre {
-    position: relative;
-    width: 320px;
-    max-width: 80vw;
-    aspect-ratio: 1.55;
-    margin: 40px 0 30px;
-
-    background: var(--arena);
-    border-radius: 3px;
-    box-shadow: 0 8px 25px #80634F20;
-}
-
-.sobre-frente {
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        145deg,
-        #E4D5C1,
-        #F0E4D2
-    );
-
-    clip-path: polygon(
-        0 0, 50% 55%, 100% 0,
-        100% 100%, 0 100%
-    );
-}
-
-.sobre-solapa {
-    position: absolute;
-    inset: 0;
-
-    background: #EADCC8;
-
-    clip-path: polygon(
-        0 0, 100% 0, 50% 65%
-    );
-}
-
-
-/* =========================
-   SELLO DE LACRE
-========================= */
-
-#sello {
-    position: absolute;
-    top: 60%;
-    left: 50%;
-
-    transform: translate(-50%, -50%);
-
-    width: 58px;
-    height: 58px;
-
-    border-radius: 47% 52% 48% 53%;
-    border: 4px double #BFA78B;
-
-    background: #9C7C60;
-    color: #E9D9BF;
-
-    font-family: Georgia, serif;
-    font-size: 30px;
-
-    cursor: pointer;
-    box-shadow: 0 3px 6px #49372D30;
-
-    transition: scale .4s ease;
-}
-
-#sello:hover {
-    scale: 1.07;
+#bienvenida.salida {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
 }
 
 .indicacion {
@@ -146,16 +188,61 @@ body {
 
 
 /* =========================
-   ESTRELLITAS
+   5. SOBRE ILUSTRADO
 ========================= */
 
-.estrellas {
+.sobre {
+    position: relative;
+    width: 320px;
+    max-width: 80vw;
+    margin: 40px 0 30px;
+
+    animation: flotarSobre 6s ease-in-out infinite;
+}
+
+.sobre-ilustrado {
+    width: 100%;
+
+    filter: drop-shadow(0 8px 12px #80634F15);
+
+    transition: transform .6s ease;
+}
+
+
+/* SELLO INVISIBLE */
+
+#sello {
     position: absolute;
+    top: 54%;
+    left: 50%;
+
+    width: 17%;
+    aspect-ratio: 1;
+
+    transform: translate(-50%, -50%);
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+}
+
+#sello:focus-visible {
+    outline: 2px solid var(--celeste);
+    outline-offset: 5px;
+}
+
+#sello:disabled {
+    pointer-events: none;
+}
+
+
+/* ESTRELLAS DE BIENVENIDA */
+
+.estrellas {
     width: 85px;
     opacity: .65;
-    pointer-events: none;
-
-    animation: brillo 5s ease-in-out infinite;
 }
 
 .estrellas-izquierda {
@@ -169,221 +256,59 @@ body {
     animation-delay: 2s;
 }
 
-@keyframes brillo {
-    0%, 100% {
-        opacity: .4;
-    }
-
-    50% {
-        opacity: .85;
-    }
-}
-
 
 /* =========================
-   TRANSICIÓN DE APERTURA
-========================= */
-
-#bienvenida.salida {
-    opacity: 0;
-    transform: scale(1.08);
-    pointer-events: none;
-}
-
-
-/* =========================
-   PORTADA DE BENJAMÍN
+   6. PORTADA PRINCIPAL
 ========================= */
 
 .portada {
+    min-height: 100vh;
     min-height: 100svh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 20px;
-    text-align: center;
-}
-
-.marco {
-    width: 100%;
-    max-width: 420px;
-    padding: 30px 20px;
-
-    border: 4px double var(--caramelo);
-}
-
-.cruz {
-    font-size: 28px;
-    color: var(--caramelo);
-}
-
-.subtitulo {
-    font-family: 'Allura', cursive;
-    font-size: 38px;
-    margin-top: 12px;
-}
-
-.osito {
-    display: block;
-    width: 230px;
-    max-width: 85%;
-    margin: 20px auto;
-}
-
-.portada h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(55px, 12vw, 76px);
-    font-weight: 400;
-    line-height: 1;
-}
-
-.frase {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    line-height: 1.5;
-    margin-top: 20px;
-}
-
-.adorno {
-    width: 65px;
-    margin-top: 20px;
-}
-
-
-/* =========================
-   APARICIÓN PROGRESIVA
-========================= */
-
-.marco > * {
-    opacity: 0;
-    transform: translateY(12px);
-}
-
-#invitacion.visible .marco > * {
-    animation: aparecer 1.5s ease forwards;
-}
-
-#invitacion.visible .cruz {
-    animation-delay: .1s;
-}
-
-#invitacion.visible .subtitulo {
-    animation-delay: .3s;
-}
-
-#invitacion.visible .osito {
-    animation-delay: .5s;
-}
-
-#invitacion.visible h2 {
-    animation-delay: .8s;
-}
-
-#invitacion.visible .frase {
-    animation-delay: 1s;
-}
-
-#invitacion.visible .adorno {
-    animation-delay: 1.2s;
-}
-
-@keyframes aparecer {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-
-/* ACCESIBILIDAD */
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-delay: 0ms !important;
-        transition-duration: .01ms !important;
-    }
-}
-
-/* =========================
-   VERSIÓN PARA COMPUTADORAS
-========================= */
-
-@media screen and (min-width: 1024px) {
-
-    #bienvenida h1 {
-        font-size: 48px;
-        max-width: 650px;
-        line-height: 1.2;
-    }
-
-    .sobre {
-        width: 480px;
-        margin: 45px 0 35px;
-    }
-
-    #sello {
-        width: 80px;
-        height: 80px;
-        font-size: 42px;
-    }
-
-    .indicacion {
-        font-size: 15px;
-        letter-spacing: 2px;
-    }
-
-    .estrellas {
-        width: 120px;
-    }
-
-    .estrellas-izquierda {
-        top: 18%;
-        left: 20%;
-    }
-
-    .estrellas-derecha {
-        bottom: 18%;
-        right: 20%;
-    }
-
-}
-
-/* =========================
-   PORTADA VINTAGE
-========================= */
-
-.portada {
-    flex-direction: column;
     padding: 35px 24px;
 }
 
 .marco {
     position: relative;
+
+    width: 100%;
     max-width: 480px;
+
     padding: 30px 24px 20px;
+
     border: 1px solid var(--caramelo);
     outline: 1px solid var(--caramelo);
     outline-offset: -7px;
 }
 
 .subtitulo {
-    color: #718E94;
     font-size: 42px;
+    margin-top: 12px;
 }
 
 .portada h2 {
+    font-family: var(--fuente-serif);
     font-size: clamp(52px, 12vw, 88px);
+    font-weight: 400;
+    line-height: 1;
     letter-spacing: -1px;
 }
 
+.frase {
+    font-family: var(--fuente-serif);
+    font-size: 22px;
+    line-height: 1.5;
+    margin-top: 20px;
+}
 
-/* OSITO Y ESTRELLITAS */
+
+/* OSITO PRINCIPAL */
 
 .ilustracion-portada {
     position: relative;
+
     width: 100%;
     max-width: 340px;
+
     margin: 20px auto;
 }
 
@@ -393,11 +318,8 @@ body {
     margin: 0 auto;
 }
 
-.destello {
-    position: absolute;
-    pointer-events: none;
-    animation: brillo 5s ease-in-out infinite;
-}
+
+/* DESTELLOS */
 
 .destello-1 {
     width: 25px;
@@ -427,7 +349,7 @@ body {
 }
 
 
-/* RAMITAS INFERIORES */
+/* ORNAMENTOS */
 
 .ornamento-inferior {
     display: flex;
@@ -453,9 +375,12 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+
     gap: 12px;
     margin-top: 24px;
+
     color: var(--marron);
+
     font-size: 10px;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -464,233 +389,105 @@ body {
 .flecha {
     width: 10px;
     height: 10px;
+
     border-right: 1px solid var(--marron);
     border-bottom: 1px solid var(--marron);
+
     transform: rotate(45deg);
+
     animation: deslizar 2.5s ease-in-out infinite;
-}
-
-@keyframes deslizar {
-    0%, 100% {
-        transform: translateY(0) rotate(45deg);
-        opacity: .5;
-    }
-
-    50% {
-        transform: translateY(6px) rotate(45deg);
-        opacity: 1;
-    }
 }
 
 
 /* APARICIÓN PROGRESIVA */
 
-#invitacion.visible .ilustracion-portada {
+.marco > * {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+#invitacion.visible .marco > * {
+    animation: aparecer 1.5s ease forwards;
+}
+
+#invitacion.visible .marco > .cruz {
+    animation-delay: .1s;
+}
+
+#invitacion.visible .marco > .subtitulo {
+    animation-delay: .3s;
+}
+
+#invitacion.visible .marco > .ilustracion-portada {
     animation-delay: .5s;
 }
 
-#invitacion.visible .ornamento-inferior {
+#invitacion.visible .marco > h2 {
+    animation-delay: .8s;
+}
+
+#invitacion.visible .marco > .frase {
+    animation-delay: 1s;
+}
+
+#invitacion.visible .marco > .ornamento-inferior {
     animation-delay: 1.2s;
 }
 
 
-/* VERSIÓN PARA COMPUTADORAS */
-
-@media screen and (min-width: 1024px) {
-
-    .marco {
-        max-width: 540px;
-        padding: 35px 40px 25px;
-    }
-
-    .subtitulo {
-        font-size: 48px;
-    }
-
-    .osito {
-        width: 300px;
-    }
-
-    .portada h2 {
-        font-size: 88px;
-    }
-
-    .frase {
-        font-size: 24px;
-    }
-
-    .ramita {
-        width: 100px;
-    }
-
-}
-
 /* =========================
-   SOBRE ILUSTRADO EN ACUARELA
-========================= */
-
-.sobre {
-    background: transparent;
-    box-shadow: none;
-    border: none;
-    border-radius: 0;
-    aspect-ratio: auto;
-}
-
-.sobre-ilustrado {
-    display: block;
-    width: 100%;
-    height: auto;
-    filter: drop-shadow(0 8px 12px #80634F15);
-    transition: transform .6s ease;
-}
-
-/* BOTÓN INVISIBLE SOBRE EL SELLO */
-
-#sello {
-    position: absolute;
-    top: 54%;
-    left: 50%;
-
-    width: 17%;
-    height: auto;
-    aspect-ratio: 1;
-
-    transform: translate(-50%, -50%);
-
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    border-radius: 50%;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* EFECTO SUAVE AL PASAR EL CURSOR */
-
-.sobre:has(#sello:hover) .sobre-ilustrado {
-    transform: scale(1.025);
-}
-
-#sello:focus-visible {
-    outline: 2px solid var(--celeste);
-    outline-offset: 5px;
-}
-
-/* TAMAÑO EN COMPUTADORAS */
-
-@media screen and (min-width: 1024px) {
-
-    .sobre {
-        width: 600px;
-        max-width: 80vw;
-        margin: 30px 0 20px;
-    }
-
-}
-
-/* MOVIMIENTO SUAVE DEL SOBRE */
-
-.sobre {
-    animation: flotarSobre 6s ease-in-out infinite;
-}
-
-@keyframes flotarSobre {
-
-    0%, 100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-6px);
-    }
-
-}
-
-.sobre:hover {
-    animation-play-state: paused;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .sobre {
-        animation: none;
-    }
-}
-
-/* =========================
-   MENSAJE ESPECIAL
+   7. MENSAJE ESPECIAL
 ========================= */
 
 .mensaje-especial {
-    position: relative;
+    min-height: 85vh;
     min-height: 85svh;
+
     padding: 80px 25px;
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
     background: var(--marfil);
 }
 
 .ilustracion-mensaje {
     position: relative;
-    width: 280px;
-    max-width: 85%;
+
+    width: 320px;
+    max-width: 90%;
+
     margin-bottom: 25px;
+
+    overflow: visible;
 }
 
 .osito-angel {
-    display: block;
-    width: 75%;
-    margin: auto;
-}
-
-.estrella-mensaje {
-    position: absolute;
-    pointer-events: none;
-    animation: brillo 5s ease-in-out infinite;
-}
-
-.estrella-mensaje-1 {
-    width: 24px;
-    top: 20%;
-    left: 3%;
-}
-
-.estrella-mensaje-2 {
-    width: 45px;
-    top: 45%;
-    right: 0;
-    animation-delay: 2s;
+    width: 100%;
+    margin: 0 auto;
 }
 
 .mensaje-especial h2 {
-    font-family: 'Allura', cursive;
     font-size: 44px;
-    font-weight: 400;
-    color: #718E94;
     margin-bottom: 25px;
 }
 
 .mensaje-especial p {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--fuente-serif);
     font-size: 23px;
     line-height: 1.6;
+
     max-width: 340px;
     margin-bottom: 20px;
 }
 
 
-/* SEPARADOR ORNAMENTAL */
+/* =========================
+   8. SEPARADORES ORNAMENTALES
+========================= */
 
 .separador {
     display: flex;
     align-items: center;
     justify-content: center;
+
     gap: 18px;
     margin-top: 25px;
 }
@@ -698,6 +495,7 @@ body {
 .separador span {
     width: 65px;
     height: 1px;
+
     background: var(--caramelo);
     opacity: .6;
 }
@@ -707,92 +505,20 @@ body {
 }
 
 
-/* VERSIÓN PARA COMPUTADORAS */
-
-@media screen and (min-width: 1024px) {
-
-    .ilustracion-mensaje {
-        width: 380px;
-    }
-
-    .mensaje-especial h2 {
-        font-size: 58px;
-    }
-
-    .mensaje-especial p {
-        font-size: 28px;
-        max-width: 460px;
-    }
-
-    .estrella-mensaje-1 {
-        width: 32px;
-    }
-
-    .estrella-mensaje-2 {
-        width: 60px;
-    }
-
-    .separador span {
-        width: 100px;
-    }
-
-}
-
-/* CORRECCIÓN DEL OSITO ANGELITO */
-
-.ilustracion-mensaje {
-    position: relative;
-    overflow: visible;
-    width: 320px;
-    max-width: 90%;
-}
-
-.osito-angel {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    clip-path: none;
-    margin: 0 auto;
-}
-
-@media screen and (min-width: 1024px) {
-    .ilustracion-mensaje {
-        width: 380px;
-    }
-}
-
 /* =========================
-   CEREMONIA Y CELEBRACIÓN
+   9. CEREMONIA Y CELEBRACIÓN
 ========================= */
 
 .encuentro {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    width: 100%;
     padding: 90px 24px;
 
-    background-color: #E5EBE9;
-    text-align: center;
-
+    background: var(--niebla);
     overflow: hidden;
-    box-sizing: border-box;
 }
 
-
-/* TÍTULO PRINCIPAL */
-
 .titulo-encuentro {
-    font-family: 'Allura', cursive;
     font-size: 46px;
-    font-weight: 400;
     line-height: 1.2;
-
-    color: #718E94;
 
     margin: 15px 0 45px;
 }
@@ -801,11 +527,7 @@ body {
 /* ESTRELLITAS DECORATIVAS */
 
 .encuentro-estrella {
-    position: absolute;
     width: 55px;
-    pointer-events: none;
-
-    animation: brillo 5s ease-in-out infinite;
 }
 
 .encuentro-estrella-1 {
@@ -836,40 +558,31 @@ body {
 }
 
 .ilustracion-evento {
-    display: block;
-
     width: 230px;
     max-width: 85%;
-    height: auto;
-
-    object-fit: contain;
 
     margin: 0 auto 25px;
 }
 
-
-/* TÍTULOS */
-
 .bloque-evento h3 {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--fuente-serif);
     font-size: 42px;
     font-weight: 500;
 
-    color: #49372D;
+    color: var(--chocolate);
 
-    margin: 0 0 15px;
+    margin-bottom: 15px;
 }
 
 .frase-evento {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--fuente-serif);
     font-size: 22px;
     font-style: italic;
     line-height: 1.5;
 
-    color: #80634F;
+    color: var(--marron);
 
     max-width: 320px;
-
     margin: 0 auto 30px;
 }
 
@@ -881,114 +594,112 @@ body {
     margin-bottom: 25px;
 }
 
+.bloque-evento h3 + .datos-evento {
+    margin-top: 15px;
+}
+
 .fecha-evento {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--fuente-serif);
     font-size: 30px;
     font-weight: 600;
 
-    color: #49372D;
+    color: var(--chocolate);
 
-    margin: 0 0 8px;
+    margin-bottom: 8px;
 }
 
 .hora-evento {
-    font-family: 'Lato', sans-serif;
     font-size: 14px;
     letter-spacing: 1.5px;
 
-    color: #80634F;
+    color: var(--marron);
 
-    margin: 0 0 25px;
+    margin-bottom: 25px;
 }
 
 .lugar-evento {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: var(--fuente-serif);
     font-size: 27px;
     font-weight: 500;
 
-    color: #49372D;
+    color: var(--chocolate);
 
-    margin: 0 0 8px;
+    margin-bottom: 8px;
 }
 
 .direccion-evento {
-    font-family: 'Lato', sans-serif;
     font-size: 14px;
     line-height: 1.6;
 
-    color: #80634F;
+    color: var(--marron);
 
-    margin: 0;
+    overflow-wrap: break-word;
 }
 
 
-/* BOTONES */
+/* =========================
+   10. BOTONES DEL EVENTO
+========================= */
 
 .boton-evento {
     display: inline-flex;
     align-items: center;
     justify-content: center;
 
+    min-height: 44px;
     padding: 14px 32px;
 
     background: transparent;
 
-    border: 1px solid #8FA5A7;
+    border: 1px solid var(--borde-celeste);
     border-radius: 3px;
 
-    font-family: 'Lato', sans-serif;
+    font-family: var(--fuente-texto);
     font-size: 12px;
     letter-spacing: 1.5px;
+    text-decoration: none;
 
-    color: #526F75;
+    color: var(--celeste-oscuro);
 
     cursor: pointer;
 
     transition:
-        background-color .3s ease,
-        color .3s ease,
-        transform .3s ease;
-}
-
-.boton-evento:not(:disabled):hover {
-    background-color: #718E94;
-    color: #F5F0E7;
-
-    transform: translateY(-2px);
+        background-color var(--transicion),
+        color var(--transicion),
+        transform var(--transicion);
 }
 
 
 /* BOTÓN DE CALENDARIO */
 
 .boton-calendario {
+    min-height: 44px;
+
     background: transparent;
     border: none;
 
-    font-family: 'Lato', sans-serif;
+    font-family: var(--fuente-texto);
     font-size: 12px;
     letter-spacing: 1px;
 
-    color: #80634F;
+    color: var(--marron);
 
     padding: 12px 10px;
     margin-top: 10px;
 
     cursor: pointer;
 
-    transition: color .3s ease;
-}
-
-.boton-calendario:not(:disabled):hover {
-    color: #526F75;
+    transition: color var(--transicion);
 }
 
 .boton-evento:disabled,
 .boton-calendario:disabled {
+    opacity: .5;
     cursor: default;
 }
 
 
-/* SEPARADOR ENTRE LOS EVENTOS */
+/* SEPARADOR ENTRE EVENTOS */
 
 .encuentro .separador {
     margin: 25px auto 50px;
@@ -1003,12 +714,12 @@ body {
     justify-content: center;
 
     gap: 30px;
-
     margin-top: 25px;
 }
 
 .ornamento-encuentro img {
     width: 85px;
+    max-width: 30%;
 }
 
 .ornamento-encuentro .estrella-central {
@@ -1017,10 +728,738 @@ body {
 
 
 /* =========================
-   VERSIÓN PARA COMPUTADORAS
+   11. CONFIRMACIÓN DE ASISTENCIA
+========================= */
+
+.confirmacion {
+    padding: 85px 25px;
+    background: var(--marfil);
+}
+
+
+/* ILUSTRACIÓN */
+
+.ilustracion-confirmacion {
+    position: relative;
+
+    width: 280px;
+    max-width: 90%;
+
+    margin-bottom: 25px;
+}
+
+.osito-confirmacion {
+    width: 100%;
+}
+
+.estrella-confirmacion-1 {
+    width: 24px;
+    top: 20%;
+    left: 0;
+}
+
+.estrella-confirmacion-2 {
+    width: 45px;
+    top: 40%;
+    right: 0;
+    animation-delay: 2s;
+}
+
+
+/* TÍTULO */
+
+.confirmacion h2 {
+    font-size: 48px;
+    line-height: 1.2;
+
+    margin-bottom: 20px;
+}
+
+#contenido-confirmacion,
+#agradecimiento {
+    width: 100%;
+    max-width: 420px;
+}
+
+
+/* =========================
+   12. FORMULARIO
+========================= */
+
+#formulario-confirmacion {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    width: 100%;
+    text-align: left;
+}
+
+#formulario-confirmacion label,
+#formulario-confirmacion legend {
+    font-family: var(--fuente-serif);
+    font-size: 21px;
+    font-weight: 500;
+
+    color: var(--chocolate);
+}
+
+
+/* CAMPOS DE TEXTO */
+
+#formulario-confirmacion input[type="text"],
+#formulario-confirmacion select,
+#formulario-confirmacion textarea {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 15px;
+
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+
+    background: rgba(255, 255, 255, .35);
+
+    font-family: var(--fuente-texto);
+    font-size: 16px;
+
+    color: var(--chocolate);
+
+    outline: none;
+
+    transition:
+        border-color var(--transicion),
+        background-color var(--transicion);
+}
+
+#formulario-confirmacion input::placeholder,
+#formulario-confirmacion textarea::placeholder {
+    color: var(--marron);
+    opacity: .75;
+}
+
+#formulario-confirmacion input:focus,
+#formulario-confirmacion select:focus,
+#formulario-confirmacion textarea:focus {
+    border-color: var(--celeste-profundo);
+    outline: 1px solid var(--celeste-profundo);
+}
+
+#formulario-confirmacion textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+
+/* OPCIONES DE ASISTENCIA */
+
+.opciones-asistencia {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+
+    border: none;
+    min-width: 0;
+
+    margin: 15px 0;
+}
+
+.opciones-asistencia legend {
+    margin-bottom: 15px;
+}
+
+.opcion-radio {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 32px;
+
+    cursor: pointer;
+}
+
+.opcion-radio input {
+    accent-color: var(--celeste-profundo);
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+}
+
+
+/* ACOMPAÑANTES */
+
+#campo-acompanantes {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+
+/* BOTÓN PRINCIPAL */
+
+.boton-confirmar {
+    width: 100%;
+    min-height: 50px;
+
+    padding: 18px 20px;
+
+    background: var(--celeste-profundo);
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 4px;
+
+    font-family: var(--fuente-texto);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+
+    margin-top: 15px;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transicion),
+        transform var(--transicion);
+}
+
+.boton-confirmar:active,
+.boton-evento:not(:disabled):active {
+    transform: scale(.98);
+}
+
+.boton-confirmar:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+
+/* AVISO DE WHATSAPP */
+
+.aviso-whatsapp {
+    font-family: var(--fuente-texto);
+    font-size: 12px;
+    line-height: 1.6;
+
+    color: var(--marron);
+
+    text-align: center;
+}
+
+
+/* =========================
+   13. AGRADECIMIENTO
+========================= */
+
+#agradecimiento {
+    padding: 20px 0;
+
+    animation: aparecer-gracias .9s ease both;
+}
+
+#texto-agradecimiento {
+    font-family: var(--fuente-serif);
+    font-size: 25px;
+    line-height: 1.6;
+
+    color: var(--chocolate);
+
+    margin: 20px auto 30px;
+
+    overflow-wrap: break-word;
+}
+
+#titulo-agradecimiento {
+    overflow-wrap: break-word;
+}
+
+.firma-amor {
+    font-family: var(--fuente-serif);
+    font-size: 22px;
+    font-style: italic;
+
+    color: var(--marron);
+
+    margin-top: 35px;
+}
+
+.firma-benjamin {
+    font-size: 58px;
+
+    margin: 10px 0 25px;
+}
+
+#editar-confirmacion {
+    min-height: 44px;
+
+    background: transparent;
+    border: none;
+
+    color: var(--marron);
+
+    font-family: var(--fuente-texto);
+    font-size: 12px;
+
+    text-decoration: underline;
+
+    cursor: pointer;
+
+    padding: 10px;
+}
+
+
+/* =========================
+   14. DESPEDIDA
+========================= */
+
+.despedida {
+    min-height: 90vh;
+    min-height: 90svh;
+
+    padding: 65px 25px 35px;
+
+    background: var(--marfil);
+}
+
+
+/* DOBLE MARCO */
+
+.marco-despedida {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 430px;
+
+    padding: 45px 25px;
+
+    border: 1px solid var(--caramelo);
+}
+
+.marco-despedida::before {
+    content: "";
+
+    position: absolute;
+    inset: 6px;
+
+    border: 1px solid var(--borde-claro);
+
+    pointer-events: none;
+}
+
+.marco-despedida .cruz {
+    margin-bottom: 20px;
+}
+
+
+/* OSITO CON LIBROS */
+
+.ilustracion-despedida {
+    position: relative;
+
+    width: 280px;
+    max-width: 100%;
+
+    margin: 10px auto 30px;
+}
+
+.osito-despedida {
+    width: 100%;
+    margin: auto;
+}
+
+
+/* ESTRELLITAS */
+
+.estrella-despedida-1 {
+    width: 23px;
+
+    top: 15%;
+    left: 0;
+}
+
+.estrella-despedida-2 {
+    width: 42px;
+
+    top: 35%;
+    right: 0;
+
+    animation-delay: 1.5s;
+}
+
+.estrella-despedida-3 {
+    width: 15px;
+
+    bottom: 12%;
+    left: 8%;
+
+    animation-delay: 3s;
+}
+
+
+/* MENSAJE PRINCIPAL */
+
+.titulo-despedida {
+    font-size: 43px;
+    line-height: 1.15;
+
+    max-width: 320px;
+
+    margin: 0 auto 25px;
+}
+
+.frase-despedida {
+    font-family: var(--fuente-serif);
+    font-size: 29px;
+    font-weight: 500;
+
+    color: var(--chocolate);
+
+    margin-bottom: 30px;
+}
+
+
+/* ORNAMENTOS */
+
+.ornamento-despedida {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+
+    width: 100%;
+
+    margin-top: 10px;
+}
+
+.ornamento-despedida .ramita {
+    width: 75px;
+    max-width: 32%;
+
+    height: auto;
+}
+
+.ornamento-despedida .estrella-central {
+    width: 20px;
+    height: auto;
+}
+
+
+/* FECHA FINAL */
+
+.fecha-despedida {
+    font-family: var(--fuente-texto);
+    font-size: 11px;
+    font-weight: 400;
+
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    color: var(--marron);
+
+    margin-top: 25px;
+}
+
+
+/* =========================
+   15. ANIMACIONES
+========================= */
+
+
+/* BRILLO DE LAS ESTRELLAS */
+
+@keyframes brillo {
+    0%,
+    100% {
+        opacity: .4;
+    }
+
+    50% {
+        opacity: .85;
+    }
+}
+
+
+/* MOVIMIENTO DEL SOBRE */
+
+@keyframes flotarSobre {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+
+/* APARICIÓN DE LA PORTADA */
+
+@keyframes aparecer {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* FLECHA PARA DESLIZAR */
+
+@keyframes deslizar {
+    0%,
+    100% {
+        transform: translateY(0) rotate(45deg);
+        opacity: .5;
+    }
+
+    50% {
+        transform: translateY(6px) rotate(45deg);
+        opacity: 1;
+    }
+}
+
+
+/* APARICIÓN DEL AGRADECIMIENTO */
+
+@keyframes aparecer-gracias {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   16. ANIMACIONES AL DESLIZAR
+========================= */
+
+.revelar {
+    opacity: 0;
+
+    transform: translateY(22px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+
+    transition-delay: var(--retraso, 0s);
+}
+
+.revelar.revelado {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* APARICIÓN SIN DESPLAZAMIENTO */
+
+.revelar-suave {
+    opacity: 0;
+
+    transition: opacity 1.2s ease;
+    transition-delay: var(--retraso, 0s);
+}
+
+.revelar-suave.revelado {
+    opacity: 1;
+}
+
+
+/* =========================
+   17. EFECTOS CON MOUSE
+========================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .sobre:hover {
+        animation-play-state: paused;
+    }
+
+    .sobre:has(#sello:hover) .sobre-ilustrado {
+        transform: scale(1.025);
+    }
+
+    .boton-evento:not(:disabled):hover {
+        background: var(--celeste-profundo);
+        color: var(--marfil);
+    }
+
+    .boton-evento.revelado:not(:disabled):hover {
+        transform: translateY(-2px);
+    }
+
+    .boton-calendario:not(:disabled):hover {
+        color: var(--celeste-oscuro);
+    }
+
+    .boton-confirmar:hover {
+        background: var(--celeste-hover);
+        transform: translateY(-2px);
+    }
+
+    #editar-confirmacion:hover {
+        color: var(--celeste-oscuro);
+    }
+
+}
+
+
+/* =========================
+   18. PANTALLAS PEQUEÑAS
+========================= */
+
+@media screen and (max-width: 360px) {
+
+    .portada {
+        padding: 30px 18px;
+    }
+
+    .marco {
+        padding: 25px 18px 20px;
+    }
+
+    .portada h2 {
+        font-size: clamp(44px, 13vw, 52px);
+    }
+
+    .titulo-encuentro {
+        font-size: 42px;
+    }
+
+    .bloque-evento h3 {
+        font-size: 38px;
+    }
+
+    .fecha-evento {
+        font-size: 27px;
+    }
+
+    .confirmacion h2 {
+        font-size: 44px;
+    }
+
+    .marco-despedida {
+        padding: 40px 20px;
+    }
+
+    .titulo-despedida {
+        font-size: 38px;
+    }
+
+    .ornamento-encuentro {
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================
+   19. VERSIÓN COMPUTADORAS
 ========================= */
 
 @media screen and (min-width: 1024px) {
+
+
+    /* BIENVENIDA */
+
+    #bienvenida h1 {
+        font-size: 48px;
+        max-width: 650px;
+        line-height: 1.2;
+    }
+
+    .sobre {
+        width: 600px;
+        margin: 30px 0 20px;
+    }
+
+    .indicacion {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+
+    .estrellas {
+        width: 120px;
+    }
+
+    .estrellas-izquierda {
+        top: 18%;
+        left: 20%;
+    }
+
+    .estrellas-derecha {
+        bottom: 18%;
+        right: 20%;
+    }
+
+
+    /* PORTADA */
+
+    .marco {
+        max-width: 540px;
+        padding: 35px 40px 25px;
+    }
+
+    .subtitulo {
+        font-size: 48px;
+    }
+
+    .osito {
+        width: 300px;
+    }
+
+    .portada h2 {
+        font-size: 88px;
+    }
+
+    .frase {
+        font-size: 24px;
+    }
+
+    .ramita {
+        width: 100px;
+    }
+
+
+    /* MENSAJE ESPECIAL */
+
+    .ilustracion-mensaje {
+        width: 380px;
+    }
+
+    .mensaje-especial h2 {
+        font-size: 58px;
+    }
+
+    .mensaje-especial p {
+        font-size: 28px;
+        max-width: 460px;
+    }
+
+    .separador span {
+        width: 100px;
+    }
+
+
+    /* CEREMONIA Y ALMUERZO */
 
     .encuentro {
         padding: 110px 40px;
@@ -1081,303 +1520,8 @@ body {
         width: 25px;
     }
 
-}
 
-/* AJUSTE DE LOS DATOS DE LA CEREMONIA */
-
-.bloque-evento h3 + .datos-evento {
-    margin-top: 15px;
-}
-
-.bloque-evento:last-of-type .datos-evento {
-    margin-bottom: 0;
-}
-
-/* =========================
-   CONFIRMACIÓN DE ASISTENCIA
-========================= */
-
-.confirmacion {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    width: 100%;
-    padding: 85px 25px;
-
-    background: #F5F0E7;
-    text-align: center;
-    box-sizing: border-box;
-}
-
-.confirmacion [hidden] {
-    display: none !important;
-}
-
-
-/* ILUSTRACIÓN */
-
-.ilustracion-confirmacion {
-    position: relative;
-    width: 280px;
-    max-width: 90%;
-    margin-bottom: 25px;
-}
-
-.osito-confirmacion {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-.estrella-confirmacion {
-    position: absolute;
-    pointer-events: none;
-    animation: brillo 5s ease-in-out infinite;
-}
-
-.estrella-confirmacion-1 {
-    width: 24px;
-    top: 20%;
-    left: 0;
-}
-
-.estrella-confirmacion-2 {
-    width: 45px;
-    top: 40%;
-    right: 0;
-    animation-delay: 2s;
-}
-
-
-/* TÍTULO Y FRASE */
-
-.confirmacion h2 {
-    font-family: 'Allura', cursive;
-    font-size: 48px;
-    font-weight: 400;
-    line-height: 1.2;
-
-    color: #718E94;
-    margin: 0 0 20px;
-}
-
-.frase-confirmacion {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 23px;
-    line-height: 1.5;
-
-    color: #80634F;
-
-    max-width: 320px;
-    margin: 0 auto 35px;
-}
-
-#contenido-confirmacion,
-#agradecimiento {
-    width: 100%;
-    max-width: 420px;
-}
-
-
-/* FORMULARIO */
-
-#formulario-confirmacion {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-
-    width: 100%;
-    text-align: left;
-}
-
-#formulario-confirmacion label,
-#formulario-confirmacion legend {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 21px;
-    font-weight: 500;
-    color: #49372D;
-}
-
-#formulario-confirmacion input[type="text"],
-#formulario-confirmacion select,
-#formulario-confirmacion textarea {
-
-    width: 100%;
-    box-sizing: border-box;
-
-    padding: 15px;
-
-    border: 1px solid #C9B8A3;
-    border-radius: 4px;
-
-    background: rgba(255, 255, 255, .35);
-
-    font-family: 'Lato', sans-serif;
-    font-size: 16px;
-
-    color: #49372D;
-    outline: none;
-
-    transition: border-color .3s ease;
-}
-
-#formulario-confirmacion input:focus,
-#formulario-confirmacion select:focus,
-#formulario-confirmacion textarea:focus {
-    border-color: #718E94;
-    outline: 1px solid #718E94;
-}
-
-#formulario-confirmacion textarea {
-    resize: vertical;
-    min-height: 100px;
-}
-
-
-/* OPCIONES DE ASISTENCIA */
-
-.opciones-asistencia {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-
-    border: none;
-    padding: 0;
-    margin: 15px 0;
-}
-
-.opciones-asistencia legend {
-    margin-bottom: 15px;
-}
-
-.opcion-radio {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-}
-
-.opcion-radio input {
-    accent-color: #718E94;
-    width: 17px;
-    height: 17px;
-    flex-shrink: 0;
-}
-
-#campo-acompanantes {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 15px;
-}
-
-
-/* BOTÓN PRINCIPAL */
-
-.boton-confirmar {
-    width: 100%;
-    padding: 18px 20px;
-
-    background: #718E94;
-    color: #FFFFFF;
-
-    border: none;
-    border-radius: 4px;
-
-    font-family: 'Lato', sans-serif;
-    font-size: 13px;
-    letter-spacing: 1.5px;
-
-    margin-top: 15px;
-
-    cursor: pointer;
-
-    transition:
-        background-color .3s ease,
-        transform .3s ease;
-}
-
-.boton-confirmar:hover {
-    background: #59777D;
-    transform: translateY(-2px);
-}
-
-.aviso-whatsapp {
-    font-family: 'Lato', sans-serif;
-    font-size: 12px;
-    line-height: 1.6;
-    color: #80634F;
-    text-align: center;
-}
-
-
-/* AGRADECIMIENTO */
-
-#agradecimiento {
-    padding: 20px 0;
-    animation: aparecer-gracias .9s ease both;
-}
-
-#texto-agradecimiento {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
-    line-height: 1.6;
-
-    color: #49372D;
-    margin: 20px auto 30px;
-}
-
-.firma-amor {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 22px;
-    font-style: italic;
-
-    color: #80634F;
-    margin-top: 35px;
-}
-
-.firma-benjamin {
-    font-family: 'Allura', cursive;
-    font-size: 58px;
-
-    color: #718E94;
-    margin: 10px 0 25px;
-}
-
-#editar-confirmacion {
-    background: transparent;
-    border: none;
-
-    color: #80634F;
-    font-family: 'Lato', sans-serif;
-    font-size: 12px;
-
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 10px;
-}
-
-@keyframes aparecer-gracias {
-
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-}
-
-
-/* VERSIÓN PARA COMPUTADORAS */
-
-@media screen and (min-width: 1024px) {
+    /* CONFIRMACIÓN */
 
     .confirmacion {
         padding: 110px 40px;
@@ -1391,11 +1535,6 @@ body {
         font-size: 62px;
     }
 
-    .frase-confirmacion {
-        font-size: 28px;
-        max-width: 400px;
-    }
-
     #contenido-confirmacion,
     #agradecimiento {
         max-width: 450px;
@@ -1405,218 +1544,8 @@ body {
         font-size: 70px;
     }
 
-}
 
-@media (prefers-reduced-motion: reduce) {
-
-    #agradecimiento,
-    .estrella-confirmacion {
-        animation: none;
-    }
-
-}
-
-/* =========================
-   SECCIÓN FINAL: DESPEDIDA
-========================= */
-
-.despedida {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 90svh;
-    padding: 65px 25px 35px;
-
-    background-color: #F5F0E7;
-    text-align: center;
-
-    box-sizing: border-box;
-}
-
-
-/* DOBLE MARCO */
-
-.marco-despedida {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    max-width: 430px;
-
-    padding: 45px 25px;
-
-    border: 1px solid #B99C7D;
-
-    box-sizing: border-box;
-}
-
-.marco-despedida::before {
-    content: "";
-
-    position: absolute;
-    inset: 6px;
-
-    border: 1px solid #D4BEA4;
-
-    pointer-events: none;
-}
-
-
-/* CRUZ SUPERIOR */
-
-.marco-despedida .cruz {
-    font-size: 28px;
-    color: #B99C7D;
-
-    margin-bottom: 20px;
-}
-
-
-/* OSITO CON LIBROS */
-
-.ilustracion-despedida {
-    position: relative;
-
-    width: 280px;
-    max-width: 100%;
-
-    margin: 10px auto 30px;
-}
-
-.osito-despedida {
-    display: block;
-
-    width: 100%;
-    height: auto;
-
-    object-fit: contain;
-
-    margin: auto;
-}
-
-
-/* ESTRELLITAS */
-
-.estrella-despedida {
-    position: absolute;
-
-    pointer-events: none;
-
-    animation: brillo 5s ease-in-out infinite;
-}
-
-.estrella-despedida-1 {
-    width: 23px;
-
-    top: 15%;
-    left: 0;
-}
-
-.estrella-despedida-2 {
-    width: 42px;
-
-    top: 35%;
-    right: 0;
-
-    animation-delay: 1.5s;
-}
-
-.estrella-despedida-3 {
-    width: 15px;
-
-    bottom: 12%;
-    left: 8%;
-
-    animation-delay: 3s;
-}
-
-
-/* MENSAJE PRINCIPAL */
-
-.titulo-despedida {
-    font-family: 'Allura', cursive;
-
-    font-size: 43px;
-    font-weight: 400;
-    line-height: 1.15;
-
-    color: #718E94;
-
-    max-width: 320px;
-
-    margin: 0 auto 25px;
-}
-
-.frase-despedida {
-    font-family: 'Cormorant Garamond', serif;
-
-    font-size: 29px;
-    font-weight: 500;
-
-    color: #49372D;
-
-    margin: 0 0 30px;
-}
-
-
-/* RAMITAS Y ESTRELLA CENTRAL */
-
-.ornamento-despedida {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 20px;
-
-    width: 100%;
-
-    margin-top: 10px;
-}
-
-.ornamento-despedida .ramita {
-    width: 75px;
-    max-width: 32%;
-
-    height: auto;
-}
-
-.ornamento-despedida .estrella-central {
-    width: 20px;
-    height: auto;
-}
-
-
-/* FECHA FINAL */
-
-.fecha-despedida {
-    font-family: 'Lato', sans-serif;
-
-    font-size: 11px;
-    font-weight: 400;
-
-    letter-spacing: 4px;
-    text-transform: uppercase;
-
-    color: #80634F;
-
-    margin-top: 25px;
-}
-
-
-/* =========================
-   VERSIÓN PARA COMPUTADORAS
-========================= */
-
-@media screen and (min-width: 1024px) {
+    /* DESPEDIDA */
 
     .despedida {
         padding: 90px 40px 45px;
@@ -1624,7 +1553,6 @@ body {
 
     .marco-despedida {
         max-width: 550px;
-
         padding: 55px 40px;
     }
 
@@ -1634,7 +1562,6 @@ body {
 
     .titulo-despedida {
         font-size: 57px;
-
         max-width: 430px;
     }
 
@@ -1665,53 +1592,38 @@ body {
 
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-    .estrella-despedida {
-        animation: none;
-    }
-
-}
 
 /* =========================
-   ANIMACIONES AL DESLIZAR
+   20. ACCESIBILIDAD
+   MOVIMIENTO REDUCIDO
 ========================= */
-
-.revelar {
-    opacity: 0;
-    transform: translateY(22px);
-
-    transition:
-        opacity 1s ease,
-        transform 1s ease;
-
-    transition-delay: var(--retraso, 0s);
-}
-
-.revelar.revelado {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-
-/* APARICIÓN SIN DESPLAZAMIENTO */
-
-.revelar-suave {
-    opacity: 0;
-
-    transition: opacity 1.2s ease;
-    transition-delay: var(--retraso, 0s);
-}
-
-.revelar-suave.revelado {
-    opacity: 1;
-}
-
-
-/* ACCESIBILIDAD */
 
 @media (prefers-reduced-motion: reduce) {
 
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-delay: 0ms !important;
+
+        transition-duration: .01ms !important;
+        transition-delay: 0ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+    .sobre,
+    .estrellas,
+    .destello,
+    .encuentro-estrella,
+    .estrella-confirmacion,
+    .estrella-despedida,
+    .flecha,
+    #agradecimiento {
+        animation: none !important;
+    }
+
+    .marco > *,
     .revelar,
     .revelar-suave {
         opacity: 1;
