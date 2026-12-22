@@ -1632,3 +1632,121 @@ button:disabled {
     }
 
 }
+
+/* =========================
+   21. PADRINOS Y MADRINAS
+========================= */
+
+.padrinos {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 45px 25px 85px;
+
+    background: var(--marfil);
+    text-align: center;
+}
+
+.padrinos .cruz {
+    margin-bottom: 25px;
+}
+
+.titulo-padrinos {
+    font-family: var(--fuente-cursiva);
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.2;
+
+    color: var(--celeste-profundo);
+
+    margin-bottom: 20px;
+}
+
+.nombres-padrinos {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    width: 100%;
+}
+
+.nombres-padrinos p {
+    font-family: var(--fuente-serif);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    color: var(--chocolate);
+}
+
+.padrinos .separador {
+    margin: 35px auto;
+}
+
+.frase-padrinos {
+    font-family: var(--fuente-serif);
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.6;
+
+    color: var(--marron);
+
+    max-width: 320px;
+    margin: 35px auto 25px;
+}
+
+.ornamento-padrinos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+    width: 100%;
+
+    margin-top: 10px;
+}
+
+.ornamento-padrinos .ramita {
+    width: 85px;
+}
+
+.ornamento-padrinos .estrella-central {
+    width: 20px;
+}
+
+
+/* VERSIÓN PARA COMPUTADORAS */
+
+@media screen and (min-width: 1024px) {
+
+    .padrinos {
+        padding: 60px 40px 110px;
+    }
+
+    .titulo-padrinos {
+        font-size: 60px;
+    }
+
+    .nombres-padrinos p {
+        font-size: 32px;
+    }
+
+    .frase-padrinos {
+        font-size: 27px;
+        max-width: 440px;
+    }
+
+    .ornamento-padrinos .ramita {
+        width: 110px;
+    }
+
+    .ornamento-padrinos .estrella-central {
+        width: 25px;
+    }
+
+}
