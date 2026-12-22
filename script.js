@@ -1,6 +1,6 @@
 
 // =============================
-// CONFIGURACIÓN DEL BAUTISMO
+// 1. CONFIGURACIÓN DEL BAUTISMO
 // =============================
 
 const datosBautismo = {
@@ -24,7 +24,6 @@ const datosBautismo = {
     horarioAlmuerzo: "13:00",
 
     // COMPLETAR CUANDO ESTÉ CONFIRMADO
-    // Formato de ejemplo: "10:00"
 
     horarioCeremonia: "",
 
@@ -35,63 +34,50 @@ const datosBautismo = {
 };
 
 
+// ACCESIBILIDAD
 
-// =============================
-// APERTURA DE LA INVITACIÓN
-// =============================
-
-const sello = document.getElementById('sello');
-
-const bienvenida = document.getElementById('bienvenida');
-
-const invitacion = document.getElementById('invitacion');
-
-
-sello.addEventListener('click', function () {
-
-    // Evitar que se active más de una vez
-
-    sello.disabled = true;
-
-
-    // Desvanecer la pantalla del sobre
-
-    bienvenida.classList.add('salida');
-
-
-    // Mostrar la portada
-
-    invitacion.hidden = false;
-
-
-    const reducirMovimiento = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-
-    // Iniciar la aparición de las ilustraciones
-
-    setTimeout(function () {
-
-        invitacion.classList.add('visible');
-
-    }, reducirMovimiento ? 0 : 700);
-
-
-    // Retirar la pantalla de bienvenida
-
-    setTimeout(function () {
-
-        bienvenida.hidden = true;
-
-    }, reducirMovimiento ? 0 : 1800);
-
-});
-
+const reducirMovimiento = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
 
 
 // =============================
-// UBICACIONES EN GOOGLE MAPS
+// 2. APERTURA DE LA INVITACIÓN
+// =============================
+
+const sello = document.getElementById("sello");
+const bienvenida = document.getElementById("bienvenida");
+const invitacion = document.getElementById("invitacion");
+
+if (sello && bienvenida && invitacion) {
+
+    sello.addEventListener("click", function () {
+
+        sello.disabled = true;
+
+        bienvenida.classList.add("salida");
+
+        invitacion.hidden = false;
+
+        setTimeout(function () {
+
+            invitacion.classList.add("visible");
+
+        }, reducirMovimiento ? 0 : 700);
+
+        setTimeout(function () {
+
+            bienvenida.hidden = true;
+
+        }, reducirMovimiento ? 0 : 1800);
+
+    });
+
+}
+
+
+// =============================
+// 3. GOOGLE MAPS
 // =============================
 
 (() => {
@@ -103,9 +89,6 @@ sello.addEventListener('click', function () {
     const botonAlmuerzo = document.getElementById(
         "mapa-almuerzo"
     );
-
-
-    // Función para abrir Google Maps
 
     function abrirMapa(ubicacion) {
 
@@ -121,9 +104,6 @@ sello.addEventListener('click', function () {
 
     }
 
-
-    // Ubicación de la ceremonia
-
     botonIglesia?.addEventListener("click", () => {
 
         abrirMapa(
@@ -132,9 +112,6 @@ sello.addEventListener('click', function () {
         );
 
     });
-
-
-    // Ubicación del almuerzo
 
     botonAlmuerzo?.addEventListener("click", () => {
 
@@ -147,9 +124,8 @@ sello.addEventListener('click', function () {
 })();
 
 
-
 // =============================
-// GOOGLE CALENDAR
+// 4. GOOGLE CALENDAR
 // =============================
 
 (() => {
@@ -162,8 +138,7 @@ sello.addEventListener('click', function () {
         "horario-ceremonia"
     );
 
-
-    // Actualizar el horario cuando esté confirmado
+    // Actualizar el horario visible
 
     if (textoHorario && datosBautismo.horarioCeremonia) {
 
@@ -172,18 +147,18 @@ sello.addEventListener('click', function () {
 
     }
 
-
-    // Evitar errores si el botón no existe
-
     if (!botonCalendario) return;
 
 
-    // Mantener el calendario desactivado
-    // hasta confirmar los horarios
+    // Validar los horarios
+
+    const formatoHora = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 
     if (
-        !datosBautismo.horarioCeremonia ||
-        !datosBautismo.horarioFinCeremonia
+        !formatoHora.test(datosBautismo.horarioCeremonia) ||
+        !formatoHora.test(datosBautismo.horarioFinCeremonia) ||
+        datosBautismo.horarioFinCeremonia <=
+            datosBautismo.horarioCeremonia
     ) {
 
         botonCalendario.disabled = true;
@@ -192,11 +167,10 @@ sello.addEventListener('click', function () {
 
     }
 
-
-    // Activar el botón
-
     botonCalendario.disabled = false;
 
+
+    // Crear evento del calendario
 
     botonCalendario.addEventListener("click", () => {
 
@@ -206,23 +180,21 @@ sello.addEventListener('click', function () {
             datosBautismo.horarioCeremonia.replace(":", "") +
             "00";
 
-
         const fechaFin =
             datosBautismo.fechaISO +
             "T" +
             datosBautismo.horarioFinCeremonia.replace(":", "") +
             "00";
 
-
         const descripcion =
             "Bautismo de Benjamín.\n\n" +
             "Ceremonia: " +
             datosBautismo.iglesia + "\n" +
             datosBautismo.direccionIglesia + "\n\n" +
-            "Almuerzo en familia: 13:00 hs.\n" +
+            "Almuerzo en familia: " +
+            datosBautismo.horarioAlmuerzo + " hs.\n" +
             datosBautismo.lugarAlmuerzo + "\n" +
             datosBautismo.direccionAlmuerzo;
-
 
         const parametros = new URLSearchParams({
 
@@ -242,11 +214,9 @@ sello.addEventListener('click', function () {
 
         });
 
-
         const enlaceCalendario =
             "https://calendar.google.com/calendar/render?" +
             parametros.toString();
-
 
         window.open(
             enlaceCalendario,
@@ -259,25 +229,14 @@ sello.addEventListener('click', function () {
 })();
 
 
-
 // =============================
-// CONFIRMACIÓN POR WHATSAPP
+// 5. CONFIRMACIÓN POR WHATSAPP
 // =============================
 
 (() => {
 
-    const numeroWhatsApp =
-        datosBautismo.numeroWhatsApp;
-
-
-    // Elementos del formulario
-
     const formulario = document.getElementById(
         "formulario-confirmacion"
-    );
-
-    const campoAcompanantes = document.getElementById(
-        "campo-acompanantes"
     );
 
     const contenido = document.getElementById(
@@ -288,149 +247,106 @@ sello.addEventListener('click', function () {
         "agradecimiento"
     );
 
-    const opcionesAsistencia = document.querySelectorAll(
-        '#formulario-confirmacion input[name="asistencia"]'
+    const botonEditar = document.getElementById(
+        "editar-confirmacion"
     );
 
+    const campoNombre = document.getElementById(
+        "nombre"
+    );
 
-    // Mostrar acompañantes únicamente
-    // cuando el invitado responde que sí
+    const campoMensaje = document.getElementById(
+        "mensaje"
+    );
 
-    opcionesAsistencia.forEach(opcion => {
+    const tituloGracias = document.getElementById(
+        "titulo-agradecimiento"
+    );
 
-        opcion.addEventListener("change", () => {
+    const textoGracias = document.getElementById(
+        "texto-agradecimiento"
+    );
 
-            campoAcompanantes.hidden =
-                opcion.value !== "si";
-
-        });
-
-    });
-
+    if (!formulario) return;
 
 
-    // =============================
     // ENVIAR FORMULARIO
-    // =============================
 
     formulario.addEventListener("submit", function (evento) {
 
-        // Evitar que la página vuelva al inicio
-
         evento.preventDefault();
 
+        if (
+            !contenido ||
+            !agradecimiento ||
+            !campoNombre ||
+            !campoMensaje ||
+            !tituloGracias ||
+            !textoGracias
+        ) {
 
-        const nombre = document.getElementById(
-            "nombre"
-        ).value.trim();
+            alert("No se pudo preparar la respuesta. Actualizá la página e intentá nuevamente.");
 
+            return;
+
+        }
+
+        const nombre = campoNombre.value.trim();
+
+        const mensaje = campoMensaje.value.trim();
 
         const opcionSeleccionada = formulario.querySelector(
             'input[name="asistencia"]:checked'
         );
 
-
-        // Validar nombre
-
         if (!nombre) {
 
-            document.getElementById("nombre").focus();
+            campoNombre.focus();
 
             return;
 
         }
-
-
-        // Validar asistencia
 
         if (!opcionSeleccionada) {
 
-            opcionesAsistencia[0].focus();
+            formulario.querySelector(
+                'input[name="asistencia"]'
+            )?.focus();
 
             return;
 
         }
 
-
         const asistencia = opcionSeleccionada.value;
 
-
-        const acompanantes = asistencia === "si"
-            ? Number(
-                document.getElementById("acompanantes").value
-            )
-            : 0;
+        let textoWhatsApp = "";
 
 
-        const mensaje = document.getElementById(
-            "mensaje"
-        ).value.trim();
-
-
-
-        // =============================
-        // MENSAJE DE WHATSAPP
-        // =============================
-
-        let textoWhatsApp =
-            "Bautismo de Benjamín\n\n";
-
-
-        // Si confirma asistencia
+        // SI CONFIRMA ASISTENCIA
 
         if (asistencia === "si") {
 
-            textoWhatsApp +=
+            textoWhatsApp =
                 "¡Hola! Soy " + nombre +
-                " y confirmo mi asistencia al bautismo " +
-                "del " + datosBautismo.fecha + ".\n\n";
-
-
-            // Sin acompañantes
-
-            if (acompanantes === 0) {
-
-                textoWhatsApp +=
-                    "Asistiré sin acompañantes.";
-
-
-            // Con un acompañante
-
-            } else if (acompanantes === 1) {
-
-                textoWhatsApp +=
-                    "Iré con 1 acompañante. " +
-                    "Seremos 2 personas en total.";
-
-
-            // Con varios acompañantes
-
-            } else {
-
-                textoWhatsApp +=
-                    "Iré con " + acompanantes +
-                    " acompañantes. Seremos " +
-                    (acompanantes + 1) +
-                    " personas en total.";
-
-            }
-
-
-        // Si no puede asistir
+                " y confirmo mi asistencia al bautismo de Benjamín " +
+                "del " + datosBautismo.fecha + ".\n\n" +
+                "¡Muchas gracias por la invitación!";
 
         } else {
 
-            textoWhatsApp +=
+            // SI NO PUEDE ASISTIR
+
+            textoWhatsApp =
                 "¡Hola! Soy " + nombre +
                 ". Lamentablemente, no podré acompañarlos " +
-                "el " + datosBautismo.fecha + ".\n\n" +
+                "en el bautismo de Benjamín " +
+                "del " + datosBautismo.fecha + ".\n\n" +
                 "Muchas gracias por la invitación.";
 
         }
 
 
-
-        // Agregar mensaje personal
+        // MENSAJE PERSONAL OPCIONAL
 
         if (mensaje !== "") {
 
@@ -441,17 +357,38 @@ sello.addEventListener('click', function () {
         }
 
 
-
-        // =============================
-        // ABRIR WHATSAPP
-        // =============================
+        // ENLACE DE WHATSAPP
 
         const enlaceWhatsApp =
             "https://wa.me/" +
-            numeroWhatsApp +
+            datosBautismo.numeroWhatsApp +
             "?text=" +
             encodeURIComponent(textoWhatsApp);
 
+
+        // AGRADECIMIENTO PERSONALIZADO
+
+        const primerNombre = nombre.split(/\s+/)[0];
+
+        tituloGracias.textContent =
+            "¡Gracias, " + primerNombre + "!";
+
+        if (asistencia === "si") {
+
+            textoGracias.textContent =
+                "¡Qué lindo saber que voy a compartir " +
+                "este día tan especial con vos!";
+
+        } else {
+
+            textoGracias.textContent =
+                "Aunque no puedas acompañarme, " +
+                "gracias por ser parte de mi pequeña historia.";
+
+        }
+
+
+        // ABRIR WHATSAPP
 
         window.open(
             enlaceWhatsApp,
@@ -460,59 +397,15 @@ sello.addEventListener('click', function () {
         );
 
 
-
-        // =============================
-        // AGRADECIMIENTO PERSONALIZADO
-        // =============================
-
-        const primerNombre = nombre.split(/\s+/)[0];
-
-
-        document.getElementById(
-            "titulo-agradecimiento"
-        ).textContent =
-            "¡Gracias, " + primerNombre + "!";
-
-
-        // Agradecimiento si asiste
-
-        if (asistencia === "si") {
-
-            document.getElementById(
-                "texto-agradecimiento"
-            ).textContent =
-                "¡Qué lindo saber que voy a compartir " +
-                "este día tan especial con vos!";
-
-
-        // Agradecimiento si no asiste
-
-        } else {
-
-            document.getElementById(
-                "texto-agradecimiento"
-            ).textContent =
-                "Aunque no puedas acompañarme, " +
-                "gracias por ser parte de mi pequeña historia.";
-
-        }
-
-
-
-        // =============================
         // MOSTRAR AGRADECIMIENTO
-        // =============================
 
         contenido.hidden = true;
 
         agradecimiento.hidden = false;
 
-
         agradecimiento.scrollIntoView({
 
-            behavior: window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches ? "auto" : "smooth",
+            behavior: reducirMovimiento ? "auto" : "smooth",
 
             block: "center"
 
@@ -521,25 +414,19 @@ sello.addEventListener('click', function () {
     });
 
 
+    // MODIFICAR RESPUESTA
 
-    // =============================
-    // MODIFICAR LA RESPUESTA
-    // =============================
+    botonEditar?.addEventListener("click", () => {
 
-    document.getElementById(
-        "editar-confirmacion"
-    ).addEventListener("click", () => {
+        if (!contenido || !agradecimiento) return;
 
         agradecimiento.hidden = true;
 
         contenido.hidden = false;
 
-
         contenido.scrollIntoView({
 
-            behavior: window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches ? "auto" : "smooth",
+            behavior: reducirMovimiento ? "auto" : "smooth",
 
             block: "center"
 
@@ -550,28 +437,20 @@ sello.addEventListener('click', function () {
 })();
 
 
-
 // =============================
-// ANIMACIONES AL DESLIZAR
+// 6. ANIMACIONES AL DESLIZAR
 // =============================
 
 (() => {
 
-    if (!("IntersectionObserver" in window)) {
+    if (
+        !("IntersectionObserver" in window) ||
+        reducirMovimiento
+    ) {
 
         return;
 
     }
-
-
-    if (window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches) {
-
-        return;
-
-    }
-
 
     const elementosAnimados = [
 
@@ -581,6 +460,16 @@ sello.addEventListener('click', function () {
         [".mensaje-especial h2", 0.15],
         [".mensaje-especial p", 0.25],
         [".mensaje-especial .separador", 0.35],
+
+
+        // PADRINOS Y MADRINAS
+
+        [".padrinos .cruz", 0],
+        [".titulo-padrinos", 0.1],
+        [".nombres-padrinos", 0.2],
+        [".padrinos .separador", 0.25],
+        [".frase-padrinos", 0.3],
+        [".ornamento-padrinos", 0.4],
 
 
         // CEREMONIA Y ALMUERZO
@@ -623,13 +512,9 @@ sello.addEventListener('click', function () {
 
                 if (entrada.isIntersecting) {
 
-                    entrada.target.classList.add(
-                        "revelado"
-                    );
+                    entrada.target.classList.add("revelado");
 
-                    observador.unobserve(
-                        entrada.target
-                    );
+                    observador.unobserve(entrada.target);
 
                 }
 

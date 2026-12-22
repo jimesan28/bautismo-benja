@@ -4,7 +4,6 @@
 ========================= */
 
 :root {
-    /* Paleta de colores */
     --marfil: #F5F0E7;
     --arena: #E4D5C1;
     --celeste: #9DB5B8;
@@ -14,19 +13,16 @@
     --marron: #80634F;
     --chocolate: #49372D;
 
-    /* Colores complementarios */
     --borde: #C9B8A3;
     --borde-claro: #D4BEA4;
     --borde-celeste: #8FA5A7;
     --celeste-oscuro: #526F75;
     --celeste-hover: #59777D;
 
-    /* Tipografías */
     --fuente-cursiva: 'Allura', cursive;
     --fuente-serif: 'Cormorant Garamond', serif;
     --fuente-texto: 'Lato', sans-serif;
 
-    /* Transiciones */
     --transicion: .3s ease;
 }
 
@@ -56,13 +52,13 @@ img {
 
 button,
 input,
-select,
 textarea {
     font-family: inherit;
 }
 
 button {
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 button:focus-visible,
@@ -86,6 +82,7 @@ button:disabled {
 
 .portada,
 .mensaje-especial,
+.padrinos,
 .encuentro,
 .confirmacion,
 .despedida {
@@ -99,6 +96,7 @@ button:disabled {
 
 .portada,
 .mensaje-especial,
+.padrinos,
 .despedida {
     justify-content: center;
 }
@@ -110,6 +108,7 @@ button:disabled {
 
 .subtitulo,
 .mensaje-especial h2,
+.titulo-padrinos,
 .titulo-encuentro,
 .confirmacion h2,
 .titulo-despedida,
@@ -132,7 +131,6 @@ button:disabled {
 
 .estrellas,
 .destello,
-.estrella-mensaje,
 .encuentro-estrella,
 .estrella-confirmacion,
 .estrella-despedida {
@@ -143,7 +141,7 @@ button:disabled {
 
 
 /* =========================
-   4. PANTALLA DE BIENVENIDA
+   4. BIENVENIDA
 ========================= */
 
 #bienvenida {
@@ -187,9 +185,7 @@ button:disabled {
 }
 
 
-/* =========================
-   5. SOBRE ILUSTRADO
-========================= */
+/* SOBRE ILUSTRADO */
 
 .sobre {
     position: relative;
@@ -202,14 +198,9 @@ button:disabled {
 
 .sobre-ilustrado {
     width: 100%;
-
     filter: drop-shadow(0 8px 12px #80634F15);
-
     transition: transform .6s ease;
 }
-
-
-/* SELLO INVISIBLE */
 
 #sello {
     position: absolute;
@@ -224,7 +215,6 @@ button:disabled {
     background: transparent;
     border: none;
     border-radius: 50%;
-
     cursor: pointer;
 }
 
@@ -238,7 +228,7 @@ button:disabled {
 }
 
 
-/* ESTRELLAS DE BIENVENIDA */
+/* ESTRELLAS */
 
 .estrellas {
     width: 85px;
@@ -258,7 +248,7 @@ button:disabled {
 
 
 /* =========================
-   6. PORTADA PRINCIPAL
+   5. PORTADA
 ========================= */
 
 .portada {
@@ -269,7 +259,6 @@ button:disabled {
 
 .marco {
     position: relative;
-
     width: 100%;
     max-width: 480px;
 
@@ -300,15 +289,10 @@ button:disabled {
     margin-top: 20px;
 }
 
-
-/* OSITO PRINCIPAL */
-
 .ilustracion-portada {
     position: relative;
-
     width: 100%;
     max-width: 340px;
-
     margin: 20px auto;
 }
 
@@ -380,7 +364,6 @@ button:disabled {
     margin-top: 24px;
 
     color: var(--marron);
-
     font-size: 10px;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -436,7 +419,7 @@ button:disabled {
 
 
 /* =========================
-   7. MENSAJE ESPECIAL
+   6. MENSAJE ESPECIAL
 ========================= */
 
 .mensaje-especial {
@@ -444,7 +427,6 @@ button:disabled {
     min-height: 85svh;
 
     padding: 80px 25px;
-
     background: var(--marfil);
 }
 
@@ -453,7 +435,6 @@ button:disabled {
 
     width: 320px;
     max-width: 90%;
-
     margin-bottom: 25px;
 
     overflow: visible;
@@ -480,14 +461,13 @@ button:disabled {
 
 
 /* =========================
-   8. SEPARADORES ORNAMENTALES
+   7. SEPARADORES
 ========================= */
 
 .separador {
     display: flex;
     align-items: center;
     justify-content: center;
-
     gap: 18px;
     margin-top: 25px;
 }
@@ -506,12 +486,95 @@ button:disabled {
 
 
 /* =========================
-   9. CEREMONIA Y CELEBRACIÓN
+   8. PADRINOS Y MADRINAS
+========================= */
+
+.padrinos {
+    padding: 45px 25px 85px;
+    background: var(--marfil);
+}
+
+.padrinos .cruz {
+    margin-bottom: 25px;
+}
+
+.titulo-padrinos {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.nombres-padrinos {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    width: 100%;
+    max-width: 550px;
+}
+
+.nombres-padrinos p {
+    font-family: var(--fuente-serif);
+    font-size: 26px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    color: var(--chocolate);
+
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+.padrinos .separador {
+    margin: 35px auto;
+}
+
+.frase-padrinos {
+    font-family: var(--fuente-serif);
+    font-size: 22px;
+    font-style: italic;
+    line-height: 1.6;
+
+    color: var(--marron);
+
+    max-width: 320px;
+    margin: 35px auto 25px;
+}
+
+.ornamento-padrinos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+    width: 100%;
+    max-width: 340px;
+
+    margin-top: 10px;
+}
+
+.ornamento-padrinos .ramita {
+    display: block;
+    width: 85px;
+    max-width: 30%;
+    height: auto;
+}
+
+.ornamento-padrinos .estrella-central {
+    display: block;
+    width: 20px;
+    height: auto;
+}
+
+
+/* =========================
+   9. CEREMONIA Y ALMUERZO
 ========================= */
 
 .encuentro {
     padding: 90px 24px;
-
     background: var(--niebla);
     overflow: hidden;
 }
@@ -519,12 +582,8 @@ button:disabled {
 .titulo-encuentro {
     font-size: 46px;
     line-height: 1.2;
-
     margin: 15px 0 45px;
 }
-
-
-/* ESTRELLITAS DECORATIVAS */
 
 .encuentro-estrella {
     width: 55px;
@@ -540,9 +599,6 @@ button:disabled {
     right: 6%;
     animation-delay: 2s;
 }
-
-
-/* BLOQUES DEL EVENTO */
 
 .bloque-evento {
     position: relative;
@@ -560,7 +616,6 @@ button:disabled {
 .ilustracion-evento {
     width: 230px;
     max-width: 85%;
-
     margin: 0 auto 25px;
 }
 
@@ -570,7 +625,6 @@ button:disabled {
     font-weight: 500;
 
     color: var(--chocolate);
-
     margin-bottom: 15px;
 }
 
@@ -585,9 +639,6 @@ button:disabled {
     max-width: 320px;
     margin: 0 auto 30px;
 }
-
-
-/* DATOS DEL EVENTO */
 
 .datos-evento {
     width: 100%;
@@ -604,7 +655,6 @@ button:disabled {
     font-weight: 600;
 
     color: var(--chocolate);
-
     margin-bottom: 8px;
 }
 
@@ -613,7 +663,6 @@ button:disabled {
     letter-spacing: 1.5px;
 
     color: var(--marron);
-
     margin-bottom: 25px;
 }
 
@@ -623,7 +672,6 @@ button:disabled {
     font-weight: 500;
 
     color: var(--chocolate);
-
     margin-bottom: 8px;
 }
 
@@ -632,14 +680,11 @@ button:disabled {
     line-height: 1.6;
 
     color: var(--marron);
-
     overflow-wrap: break-word;
 }
 
 
-/* =========================
-   10. BOTONES DEL EVENTO
-========================= */
+/* BOTONES DEL EVENTO */
 
 .boton-evento {
     display: inline-flex;
@@ -650,17 +695,14 @@ button:disabled {
     padding: 14px 32px;
 
     background: transparent;
-
     border: 1px solid var(--borde-celeste);
     border-radius: 3px;
 
-    font-family: var(--fuente-texto);
     font-size: 12px;
     letter-spacing: 1.5px;
     text-decoration: none;
 
     color: var(--celeste-oscuro);
-
     cursor: pointer;
 
     transition:
@@ -669,16 +711,11 @@ button:disabled {
         transform var(--transicion);
 }
 
-
-/* BOTÓN DE CALENDARIO */
-
 .boton-calendario {
     min-height: 44px;
-
     background: transparent;
     border: none;
 
-    font-family: var(--fuente-texto);
     font-size: 12px;
     letter-spacing: 1px;
 
@@ -694,19 +731,13 @@ button:disabled {
 
 .boton-evento:disabled,
 .boton-calendario:disabled {
-    opacity: .5;
     cursor: default;
+    opacity: .5;
 }
-
-
-/* SEPARADOR ENTRE EVENTOS */
 
 .encuentro .separador {
     margin: 25px auto 50px;
 }
-
-
-/* RAMITAS DEL CIERRE */
 
 .ornamento-encuentro {
     display: flex;
@@ -728,7 +759,7 @@ button:disabled {
 
 
 /* =========================
-   11. CONFIRMACIÓN DE ASISTENCIA
+   10. CONFIRMACIÓN
 ========================= */
 
 .confirmacion {
@@ -736,15 +767,11 @@ button:disabled {
     background: var(--marfil);
 }
 
-
-/* ILUSTRACIÓN */
-
 .ilustracion-confirmacion {
     position: relative;
 
     width: 280px;
     max-width: 90%;
-
     margin-bottom: 25px;
 }
 
@@ -765,13 +792,9 @@ button:disabled {
     animation-delay: 2s;
 }
 
-
-/* TÍTULO */
-
 .confirmacion h2 {
     font-size: 48px;
     line-height: 1.2;
-
     margin-bottom: 20px;
 }
 
@@ -783,13 +806,12 @@ button:disabled {
 
 
 /* =========================
-   12. FORMULARIO
+   11. FORMULARIO
 ========================= */
 
 #formulario-confirmacion {
     display: flex;
     flex-direction: column;
-
     gap: 12px;
 
     width: 100%;
@@ -801,15 +823,10 @@ button:disabled {
     font-family: var(--fuente-serif);
     font-size: 21px;
     font-weight: 500;
-
     color: var(--chocolate);
 }
 
-
-/* CAMPOS DE TEXTO */
-
 #formulario-confirmacion input[type="text"],
-#formulario-confirmacion select,
 #formulario-confirmacion textarea {
     width: 100%;
     min-height: 48px;
@@ -823,7 +840,6 @@ button:disabled {
 
     font-family: var(--fuente-texto);
     font-size: 16px;
-
     color: var(--chocolate);
 
     outline: none;
@@ -840,7 +856,6 @@ button:disabled {
 }
 
 #formulario-confirmacion input:focus,
-#formulario-confirmacion select:focus,
 #formulario-confirmacion textarea:focus {
     border-color: var(--celeste-profundo);
     outline: 1px solid var(--celeste-profundo);
@@ -862,7 +877,6 @@ button:disabled {
 
     border: none;
     min-width: 0;
-
     margin: 15px 0;
 }
 
@@ -875,7 +889,6 @@ button:disabled {
     align-items: center;
 
     gap: 12px;
-
     min-height: 32px;
 
     cursor: pointer;
@@ -886,29 +899,15 @@ button:disabled {
 
     width: 17px;
     height: 17px;
-
     flex-shrink: 0;
 }
 
 
-/* ACOMPAÑANTES */
-
-#campo-acompanantes {
-    display: flex;
-    flex-direction: column;
-
-    gap: 12px;
-
-    margin-bottom: 15px;
-}
-
-
-/* BOTÓN PRINCIPAL */
+/* BOTÓN DE CONFIRMACIÓN */
 
 .boton-confirmar {
     width: 100%;
     min-height: 50px;
-
     padding: 18px 20px;
 
     background: var(--celeste-profundo);
@@ -940,27 +939,22 @@ button:disabled {
     cursor: default;
 }
 
-
-/* AVISO DE WHATSAPP */
-
 .aviso-whatsapp {
     font-family: var(--fuente-texto);
     font-size: 12px;
     line-height: 1.6;
 
     color: var(--marron);
-
     text-align: center;
 }
 
 
 /* =========================
-   13. AGRADECIMIENTO
+   12. AGRADECIMIENTO
 ========================= */
 
 #agradecimiento {
     padding: 20px 0;
-
     animation: aparecer-gracias .9s ease both;
 }
 
@@ -970,7 +964,6 @@ button:disabled {
     line-height: 1.6;
 
     color: var(--chocolate);
-
     margin: 20px auto 30px;
 
     overflow-wrap: break-word;
@@ -986,37 +979,30 @@ button:disabled {
     font-style: italic;
 
     color: var(--marron);
-
     margin-top: 35px;
 }
 
 .firma-benjamin {
     font-size: 58px;
-
     margin: 10px 0 25px;
 }
 
 #editar-confirmacion {
     min-height: 44px;
-
     background: transparent;
     border: none;
 
     color: var(--marron);
-
-    font-family: var(--fuente-texto);
     font-size: 12px;
 
     text-decoration: underline;
-
     cursor: pointer;
-
     padding: 10px;
 }
 
 
 /* =========================
-   14. DESPEDIDA
+   13. DESPEDIDA
 ========================= */
 
 .despedida {
@@ -1024,12 +1010,8 @@ button:disabled {
     min-height: 90svh;
 
     padding: 65px 25px 35px;
-
     background: var(--marfil);
 }
-
-
-/* DOBLE MARCO */
 
 .marco-despedida {
     position: relative;
@@ -1049,21 +1031,16 @@ button:disabled {
 
 .marco-despedida::before {
     content: "";
-
     position: absolute;
     inset: 6px;
 
     border: 1px solid var(--borde-claro);
-
     pointer-events: none;
 }
 
 .marco-despedida .cruz {
     margin-bottom: 20px;
 }
-
-
-/* OSITO CON LIBROS */
 
 .ilustracion-despedida {
     position: relative;
@@ -1079,43 +1056,31 @@ button:disabled {
     margin: auto;
 }
 
-
-/* ESTRELLITAS */
-
 .estrella-despedida-1 {
     width: 23px;
-
     top: 15%;
     left: 0;
 }
 
 .estrella-despedida-2 {
     width: 42px;
-
     top: 35%;
     right: 0;
-
     animation-delay: 1.5s;
 }
 
 .estrella-despedida-3 {
     width: 15px;
-
     bottom: 12%;
     left: 8%;
-
     animation-delay: 3s;
 }
-
-
-/* MENSAJE PRINCIPAL */
 
 .titulo-despedida {
     font-size: 43px;
     line-height: 1.15;
 
     max-width: 320px;
-
     margin: 0 auto 25px;
 }
 
@@ -1125,12 +1090,8 @@ button:disabled {
     font-weight: 500;
 
     color: var(--chocolate);
-
     margin-bottom: 30px;
 }
-
-
-/* ORNAMENTOS */
 
 .ornamento-despedida {
     display: flex;
@@ -1138,16 +1099,13 @@ button:disabled {
     justify-content: center;
 
     gap: 20px;
-
     width: 100%;
-
     margin-top: 10px;
 }
 
 .ornamento-despedida .ramita {
     width: 75px;
     max-width: 32%;
-
     height: auto;
 }
 
@@ -1156,11 +1114,7 @@ button:disabled {
     height: auto;
 }
 
-
-/* FECHA FINAL */
-
 .fecha-despedida {
-    font-family: var(--fuente-texto);
     font-size: 11px;
     font-weight: 400;
 
@@ -1168,21 +1122,16 @@ button:disabled {
     text-transform: uppercase;
 
     color: var(--marron);
-
     margin-top: 25px;
 }
 
 
 /* =========================
-   15. ANIMACIONES
+   14. ANIMACIONES
 ========================= */
 
-
-/* BRILLO DE LAS ESTRELLAS */
-
 @keyframes brillo {
-    0%,
-    100% {
+    0%, 100% {
         opacity: .4;
     }
 
@@ -1191,12 +1140,8 @@ button:disabled {
     }
 }
 
-
-/* MOVIMIENTO DEL SOBRE */
-
 @keyframes flotarSobre {
-    0%,
-    100% {
+    0%, 100% {
         transform: translateY(0);
     }
 
@@ -1205,9 +1150,6 @@ button:disabled {
     }
 }
 
-
-/* APARICIÓN DE LA PORTADA */
-
 @keyframes aparecer {
     to {
         opacity: 1;
@@ -1215,12 +1157,8 @@ button:disabled {
     }
 }
 
-
-/* FLECHA PARA DESLIZAR */
-
 @keyframes deslizar {
-    0%,
-    100% {
+    0%, 100% {
         transform: translateY(0) rotate(45deg);
         opacity: .5;
     }
@@ -1230,9 +1168,6 @@ button:disabled {
         opacity: 1;
     }
 }
-
-
-/* APARICIÓN DEL AGRADECIMIENTO */
 
 @keyframes aparecer-gracias {
     from {
@@ -1247,13 +1182,10 @@ button:disabled {
 }
 
 
-/* =========================
-   16. ANIMACIONES AL DESLIZAR
-========================= */
+/* ANIMACIONES AL DESLIZAR */
 
 .revelar {
     opacity: 0;
-
     transform: translateY(22px);
 
     transition:
@@ -1268,12 +1200,8 @@ button:disabled {
     transform: translateY(0);
 }
 
-
-/* APARICIÓN SIN DESPLAZAMIENTO */
-
 .revelar-suave {
     opacity: 0;
-
     transition: opacity 1.2s ease;
     transition-delay: var(--retraso, 0s);
 }
@@ -1284,7 +1212,7 @@ button:disabled {
 
 
 /* =========================
-   17. EFECTOS CON MOUSE
+   15. EFECTOS CON MOUSE
 ========================= */
 
 @media (hover: hover) and (pointer: fine) {
@@ -1323,7 +1251,7 @@ button:disabled {
 
 
 /* =========================
-   18. PANTALLAS PEQUEÑAS
+   16. CELULARES PEQUEÑOS
 ========================= */
 
 @media screen and (max-width: 360px) {
@@ -1338,6 +1266,14 @@ button:disabled {
 
     .portada h2 {
         font-size: clamp(44px, 13vw, 52px);
+    }
+
+    .titulo-padrinos {
+        font-size: 42px;
+    }
+
+    .nombres-padrinos p {
+        font-size: 24px;
     }
 
     .titulo-encuentro {
@@ -1372,11 +1308,10 @@ button:disabled {
 
 
 /* =========================
-   19. VERSIÓN COMPUTADORAS
+   17. COMPUTADORAS
 ========================= */
 
 @media screen and (min-width: 1024px) {
-
 
     /* BIENVENIDA */
 
@@ -1456,6 +1391,38 @@ button:disabled {
 
     .separador span {
         width: 100px;
+    }
+
+
+    /* PADRINOS */
+
+    .padrinos {
+        padding: 60px 40px 110px;
+    }
+
+    .titulo-padrinos {
+        font-size: 60px;
+    }
+
+    .nombres-padrinos p {
+        font-size: 32px;
+    }
+
+    .frase-padrinos {
+        font-size: 27px;
+        max-width: 440px;
+    }
+
+    .ornamento-padrinos {
+        max-width: 420px;
+    }
+
+    .ornamento-padrinos .ramita {
+        width: 110px;
+    }
+
+    .ornamento-padrinos .estrella-central {
+        width: 25px;
     }
 
 
@@ -1594,8 +1561,7 @@ button:disabled {
 
 
 /* =========================
-   20. ACCESIBILIDAD
-   MOVIMIENTO REDUCIDO
+   18. ACCESIBILIDAD
 ========================= */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1629,124 +1595,6 @@ button:disabled {
         opacity: 1;
         transform: none;
         transition: none;
-    }
-
-}
-
-/* =========================
-   21. PADRINOS Y MADRINAS
-========================= */
-
-.padrinos {
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    padding: 45px 25px 85px;
-
-    background: var(--marfil);
-    text-align: center;
-}
-
-.padrinos .cruz {
-    margin-bottom: 25px;
-}
-
-.titulo-padrinos {
-    font-family: var(--fuente-cursiva);
-    font-size: 46px;
-    font-weight: 400;
-    line-height: 1.2;
-
-    color: var(--celeste-profundo);
-
-    margin-bottom: 20px;
-}
-
-.nombres-padrinos {
-    display: flex;
-    flex-direction: column;
-
-    gap: 8px;
-    width: 100%;
-}
-
-.nombres-padrinos p {
-    font-family: var(--fuente-serif);
-    font-size: 26px;
-    font-weight: 500;
-    line-height: 1.4;
-
-    color: var(--chocolate);
-}
-
-.padrinos .separador {
-    margin: 35px auto;
-}
-
-.frase-padrinos {
-    font-family: var(--fuente-serif);
-    font-size: 22px;
-    font-style: italic;
-    line-height: 1.6;
-
-    color: var(--marron);
-
-    max-width: 320px;
-    margin: 35px auto 25px;
-}
-
-.ornamento-padrinos {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    gap: 20px;
-    width: 100%;
-
-    margin-top: 10px;
-}
-
-.ornamento-padrinos .ramita {
-    width: 85px;
-}
-
-.ornamento-padrinos .estrella-central {
-    width: 20px;
-}
-
-
-/* VERSIÓN PARA COMPUTADORAS */
-
-@media screen and (min-width: 1024px) {
-
-    .padrinos {
-        padding: 60px 40px 110px;
-    }
-
-    .titulo-padrinos {
-        font-size: 60px;
-    }
-
-    .nombres-padrinos p {
-        font-size: 32px;
-    }
-
-    .frase-padrinos {
-        font-size: 27px;
-        max-width: 440px;
-    }
-
-    .ornamento-padrinos .ramita {
-        width: 110px;
-    }
-
-    .ornamento-padrinos .estrella-central {
-        width: 25px;
     }
 
 }
